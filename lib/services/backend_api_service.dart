@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import '../data/seed_daily.dart';
 import '../models/daily_items.dart';
@@ -131,12 +130,9 @@ class BackendApiService {
     if (list == null) return [];
     return list.map((e) => e as Map<String, dynamic>).toList();
   }
-
-  // Result class for Klara streaming
-  static const _KlaraResult = _KlaraStreamResult;
 }
 
-class _KlaraStreamResult {
+class KlaraStreamResult {
   final String klaraGerman;
   final String klaraIpa;
   final String klaraEnglish;
@@ -146,7 +142,7 @@ class _KlaraStreamResult {
   final String coachingNativeTip;
   final List<KlaraSuggestedReply> suggestedReplies;
 
-  const _KlaraStreamResult({
+  const KlaraStreamResult({
     required this.klaraGerman,
     required this.klaraIpa,
     required this.klaraEnglish,
@@ -189,7 +185,7 @@ class _DoubtTutorResult {
 }
 
 extension BackendApiServiceKlara on BackendApiService {
-  Future<_KlaraStreamResult> streamKlaraTurn({
+  Future<KlaraStreamResult> streamKlaraTurn({
     required List<Map<String, String>> history,
     required String userMessage,
     required String level,
@@ -203,7 +199,7 @@ extension BackendApiServiceKlara on BackendApiService {
       const reply = "Das ist sehr gut! Machen wir weiter. Möchten Sie noch einen Kaffee bestellen?";
       onDeDelta(reply);
       onDeSentence(reply, 0);
-      return _KlaraStreamResult(
+      return KlaraStreamResult(
         klaraGerman: "Das ist sehr gut! Machen wir weiter. Möchten Sie noch einen Kaffee bestellen?",
         klaraIpa: '[das ist zeːɐ̯ guːt]',
         klaraEnglish: 'That is very good! Let us continue.',
@@ -259,7 +255,7 @@ extension BackendApiServiceKlara on BackendApiService {
       }
     }
 
-    return _KlaraStreamResult(
+    return KlaraStreamResult(
       klaraGerman: finalResult['klaraGerman'] ?? accumulatedDe,
       klaraIpa: finalResult['klaraIpa'] ?? '',
       klaraEnglish: finalResult['klaraEnglish'] ?? '',
