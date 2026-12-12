@@ -3,6 +3,30 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 import '../models/translation_entry.dart';
 import '../models/vocab_word.dart';
+import '../models/hannah_chat_message.dart';
+
+/// Pure SQLite row mappers exposed for unit testing without native SQLite binaries.
+Map<String, dynamic> vocabWordToSqlRow(String uid, VocabWord word) {
+
+Map<String, dynamic> hannahChatMessageToSqlRow(String uid, HannahChatMessage msg) {
+  return {
+    'uid': uid,
+    'id': msg.id,
+    'role': msg.role,
+    'content': msg.content,
+    'created_at_ms': msg.createdAtMs,
+  };
+}
+
+HannahChatMessage hannahChatMessageFromSqlRow(Map<String, dynamic> row) {
+  return HannahChatMessage(
+    id: (row['id'] as String?) ?? '',
+    uid: (row['uid'] as String?) ?? '',
+    role: (row['role'] as String?) ?? 'user',
+    content: (row['content'] as String?) ?? '',
+    createdAtMs: ((row['created_at_ms'] as num?) ?? 0).toInt(),
+  );
+}
 
 /// Pure SQLite row mappers exposed for unit testing without native SQLite binaries.
 Map<String, dynamic> vocabWordToSqlRow(String uid, VocabWord word) {

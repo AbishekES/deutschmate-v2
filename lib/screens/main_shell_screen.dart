@@ -190,7 +190,7 @@ class MainShellScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    state.activeLevel.code,
+                    state.activeLevel.name.toUpperCase(),
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 12.5,
@@ -401,7 +401,7 @@ class MainShellScreen extends StatelessWidget {
                                       fontSize: 13),
                                 ),
                                 Text(
-                                  '${state.activeLevel.code} · ${state.nativeLanguage.name}',
+                                  '${state.activeLevel.name.toUpperCase()} · ${state.nativeLanguage.name}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(

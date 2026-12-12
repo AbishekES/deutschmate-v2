@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../data/seed_daily.dart';
-import '../models/course_models.dart';
 import '../models/vocab_word.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -79,7 +78,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          '${appState.profile.isTutor ? "Tutor (${appState.profile.tutorCefrLevel.isEmpty ? "B2+" : appState.profile.tutorCefrLevel}) · " : ""}CEFR ${appState.activeLevel.code} · ${appState.nativeLanguage.flag} ${appState.nativeLanguage.name}',
+                          '${appState.profile.isTutor ? "Tutor (${appState.profile.tutorCefrLevel.isEmpty ? "B2+" : appState.profile.tutorCefrLevel}) · " : ""}CEFR ${appState.activeLevel.name.toUpperCase()} · ${appState.nativeLanguage.flag} ${appState.nativeLanguage.name}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
@@ -99,7 +98,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Hallo ${appState.profile.name}! Bereit für ${appState.activeLevel.code}?',
+                    'Hallo ${appState.profile.name}! Bereit für ${appState.activeLevel.name.toUpperCase()}?',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,

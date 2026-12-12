@@ -64,6 +64,8 @@ class _FriendsZoneScreenState extends State<FriendsZoneScreen> {
     }
   }
 
+  String _levelCode(CourseLevelId level) => level.name.toUpperCase();
+
   void _insertChar(String ch) {
     final text = _composerCtrl.text;
     final sel = _composerCtrl.selection;
@@ -193,17 +195,17 @@ class _FriendsZoneScreenState extends State<FriendsZoneScreen> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: _levelBadgeColor(appState.activeLevel.code)
+                                    color: _levelBadgeColor(_levelCode(appState.activeLevel))
                                         .withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    appState.activeLevel.code,
+                                    _levelCode(appState.activeLevel),
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w800,
                                       color: _levelBadgeColor(
-                                          appState.activeLevel.code),
+                                          _levelCode(appState.activeLevel)),
                                     ),
                                   ),
                                 ),

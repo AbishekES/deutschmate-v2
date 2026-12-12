@@ -71,7 +71,7 @@ class _VocabularyBookScreenState extends State<VocabularyBookScreen> {
             ['der', 'die', 'das', 'Verb', ''].contains(existing.article)
         ? existing.article
         : (existing == null ? 'der' : '');
-    var level = existing?.level ?? appState.activeLevel.code;
+    var level = existing?.level ?? appState.activeLevel.name.toUpperCase();
     if (!['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].contains(level)) {
       level = 'A1';
     }
