@@ -1899,14 +1899,17 @@ class DeutschMateAppState extends ChangeNotifier {
       } catch (_) {}
     }
 
-    if (replyText.isEmpty && prompt.isNotEmpty && apiService.hasGeminiKey) {
+    if (replyText.isEmpty && prompt.isNotEmpty) {
       try {
-        final geminiReply = await apiService.answerDoubtWithGemini(
+        final reply = await openAiTutorService.askDoubt(
           question: 'Reply concisely in 2 sentences as Afrin the German study cat starting with "Miau! 🐾": $prompt',
           cefrLevel: activeLevel.code,
-          languageInstruction: 'friendly concise English with German example',
+          languageMode: TutorLanguageMode.english,
+          profileNativeLanguageCode: profile.nativeLanguageCode,
+          profileNativeLanguageName: profile.nativeLanguageName,
+          model: openAiModel,
         );
-        final exp = (geminiReply?['explanation'] ?? '').trim();
+        final exp = reply.explanation.trim();
         if (exp.isNotEmpty) {
           replyText = exp.contains('Miau') ? exp : 'Miau! 🐾 $exp';
         }

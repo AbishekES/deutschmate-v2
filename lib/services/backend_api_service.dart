@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../data/seed_daily.dart';
 import '../models/daily_items.dart';
+import '../models/klara_models.dart';
 import '../models/translation_entry.dart';
 import '../services/openai_tutor_service.dart';
 
@@ -201,7 +202,7 @@ extension BackendApiServiceKlara on BackendApiService {
       const reply = "Das ist sehr gut! Machen wir weiter. Möchten Sie noch einen Kaffee bestellen?";
       onDeDelta(reply);
       onDeSentence(reply, 0);
-      return const _KlaraStreamResult(
+      return _KlaraStreamResult(
         klaraGerman: "Das ist sehr gut! Machen wir weiter. Möchten Sie noch einen Kaffee bestellen?",
         klaraIpa: '[das ist zeːɐ̯ guːt]',
         klaraEnglish: 'That is very good! Let us continue.',
@@ -273,7 +274,7 @@ extension BackendApiServiceKlara on BackendApiService {
                   english: map['english'] ?? '',
                 );
               }).toList() ??
-          const [
+          [
             KlaraSuggestedReply(german: 'Ja, bitte.', english: 'Yes, please.'),
             KlaraSuggestedReply(german: 'Nein, danke.', english: 'No, thanks.'),
           ],
