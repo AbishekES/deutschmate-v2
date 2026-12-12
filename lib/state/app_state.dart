@@ -25,6 +25,30 @@ import '../services/local_sqlite_cache_service.dart';
 import '../services/openai_tutor_service.dart';
 import '../services/tts_audio_service.dart';
 
+/// Simple IPA estimation for German text (copied from GeminiApiService for offline use)
+String estimateGermanIpa(String text) {
+  var s = text.trim();
+  if (s.isEmpty) return '';
+  if (s.length > 48) {
+    s = s.substring(0, 48);
+  }
+  var rough = s.toLowerCase()
+      .replaceAll('sch', 'ʃ')
+      .replaceAll('ch', 'ç')
+      .replaceAll('ei', 'aɪ̯')
+      .replaceAll('ie', 'iː')
+      .replaceAll('eu', 'ɔɪ̯')
+      .replaceAll('äu', 'ɔɪ̯')
+      .replaceAll('ä', 'ɛ')
+      .replaceAll('ö', 'ø')
+      .replaceAll('ü', 'y')
+      .replaceAll('ß', 's')
+      .replaceAll('z', 't͡s')
+      .replaceAll('w', 'v')
+      .replaceAll('v', 'f');
+  return '/$rough/';
+}
+
 enum AppSectionTab {
   home,
   course,
@@ -180,6 +204,7 @@ class DeutschMateAppState extends ChangeNotifier {
         name: currentUser.displayName ?? 'Anjana',
         email: currentUser.email ?? currentUser.phoneNumber ?? '',
       );
+    }
     // Reset/ignore saved auth state on initial preview load so the welcome screen is visible immediately
     isAuthenticated = false;
     selectedOnboardingRole = null;
@@ -1206,7 +1231,7 @@ class DeutschMateAppState extends ChangeNotifier {
         uid: profile.uid,
         german: clean,
         article: article,
-        ipa: ipa.isNotEmpty ? ipa : GeminiApiService.estimateGermanIpa(clean),
+        ipa: ipa.isNotEmpty ? ipa : estimateGermanIpa(clean),
         english: english.trim().isEmpty ? 'Saved German phrase' : english.trim(),
         nativeLanguageCode: profile.nativeLanguageCode,
         nativeMeaning:

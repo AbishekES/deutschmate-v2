@@ -113,7 +113,7 @@ class _AiDoubtChatbotScreenState extends State<AiDoubtChatbotScreen> {
                               ),
                             ),
                             Text(
-                              '$engineLabel · CEFR ${appState.activeLevel.code}',
+                              '$engineLabel · CEFR ${appState.activeLevel.name.toUpperCase()}',
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,

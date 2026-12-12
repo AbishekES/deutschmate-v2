@@ -37,6 +37,8 @@ class _FunZoneMusicZoneSectionState extends State<FunZoneMusicZoneSection> {
   bool _beatFlash = false;
   DateTime _trackStartedAt = DateTime.now();
 
+  String get _levelCode => widget.activeLevel.name.toUpperCase();
+
   @override
   void dispose() {
     _playGeneration++;
@@ -168,7 +170,7 @@ class _FunZoneMusicZoneSectionState extends State<FunZoneMusicZoneSection> {
                   setState(() => _showAllLevels = !_showAllLevels),
               child: Text(
                 _showAllLevels
-                    ? 'Filter for ${widget.activeLevel.code}'
+                    ? 'Filter for ${_levelCode}'
                     : 'Browse All A1–B2 Tracks',
               ),
             ),
@@ -547,6 +549,8 @@ class _FunZoneShortVideosSectionState
   int _playGeneration = 0;
   DateTime _startedAt = DateTime.now();
 
+  String get _levelCode => widget.activeLevel.name.toUpperCase();
+
   @override
   void dispose() {
     _playGeneration++;
@@ -628,7 +632,7 @@ class _FunZoneShortVideosSectionState
                   setState(() => _showAllLevels = !_showAllLevels),
               child: Text(
                 _showAllLevels
-                    ? 'Filter for ${widget.activeLevel.code}'
+                    ? 'Filter for ${_levelCode}'
                     : 'Browse All A1–B2 Stories',
               ),
             ),

@@ -76,6 +76,27 @@ class DeutschMateColors {
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
+
+  // ==================== LEGACY ALIASES (for backward compatibility) ====================
+  // These map old theme color names to new Gemini palette
+  static const Color indigo = bluePrimary;
+  static const Color royalBlue = bluePrimary;
+  static const Color crimson = rose;
+  static const Color darkMuted = textMuted;
+  static const Color lightMuted = lightTextMuted;
+  static const Color darkSurface = surface;
+  static const Color darkBorder = border;
+  static const Color darkText = textPrimary;
+  static const Color lightText = lightTextPrimary;
+  static const Color darkNested = surfaceElevated;
+  static const Color emeraldLight = Color(0xFF34D399);
+  static const Color amberLight = Color(0xFFFBBF24);
+  static const Color darkSecondary = Color(0xFF334155);
+  static const Color lightSecondary = Color(0xFFE2E8F0);
+  static const Color emeraldDark = Color(0xFF047857);
+  static const Color darkCanvas = canvas;
+  static const Color darkSecondaryAlias = surfaceElevated;
+  static const Color lightSubtle = lightSurfaceElevated;
 }
 
 class AppTheme {
@@ -456,8 +477,6 @@ class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: DeutschMateColors.bluePrimary,
         foregroundColor: DeutschMateColors.textPrimary,
-        disabledBackgroundColor: DeutschMateColors.border,
-        disabledForegroundColor: DeutschMateColors.textDisabled,
         elevation: 4,
         focusElevation: 6,
         hoverElevation: 8,
