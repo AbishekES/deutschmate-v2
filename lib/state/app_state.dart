@@ -19,8 +19,8 @@ import '../models/translation_entry.dart';
 import '../models/user_profile.dart';
 import '../models/vocab_word.dart';
 import '../services/bulk_vocab_parser.dart';
+import '../services/backend_api_service.dart';
 import '../services/firebase_service.dart';
-import '../services/gemini_api_service.dart';
 import '../services/local_sqlite_cache_service.dart';
 import '../services/openai_tutor_service.dart';
 import '../services/tts_audio_service.dart';
@@ -52,7 +52,7 @@ class DeutschMateAppState extends ChangeNotifier {
   );
 
   final FirebaseService firebaseService;
-  final GeminiApiService apiService;
+  final BackendApiService apiService;
   final TtsAudioService audioService;
   final LocalSqliteCacheService sqliteCacheService;
   final OpenAiTutorService openAiTutorService;
@@ -134,16 +134,16 @@ class DeutschMateAppState extends ChangeNotifier {
 
   DeutschMateAppState({
     FirebaseService? firebaseService,
-    GeminiApiService? apiService,
+    BackendApiService? apiService,
     TtsAudioService? audioService,
     LocalSqliteCacheService? sqliteCacheService,
     OpenAiTutorService? openAiTutorService,
   })  : firebaseService = firebaseService ?? FirebaseService(),
-        apiService = apiService ?? GeminiApiService(),
+        apiService = apiService ?? BackendApiService(),
         audioService = audioService ?? TtsAudioService(),
         sqliteCacheService = sqliteCacheService ?? LocalSqliteCacheService(),
         openAiTutorService = openAiTutorService ??
-            OpenAiTutorService(geminiFallback: apiService) {
+            OpenAiTutorService() {
     _resetKlaraConversation(klaraScenarios.first);
   }
 
@@ -158,8 +158,8 @@ class DeutschMateAppState extends ChangeNotifier {
   bool get shouldShowStudentOnboarding =>
       isAuthenticated && !profile.isTutor && !hasCompletedStudentOnboarding;
 
-  bool get hasGeminiApiKey => apiService.hasGeminiKey;
-  String get customGeminiApiKey => apiService.activeApiKey;
+  bool get hasGeminiApiKey => false; // Backend proxies all AI calls; no client-side keys
+  String get customGeminiApiKey => '';
   bool get hasOpenAiApiKey => openAiTutorService.hasOpenAiKey;
   String get customOpenAiApiKey => openAiTutorService.activeApiKey;
 
