@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import '../data/seed_daily.dart';
 import '../models/daily_items.dart';
@@ -233,7 +234,7 @@ extension BackendApiServiceKlara on BackendApiService {
 
     final streamedResponse = await http.Client().send(request);
     var accumulatedDe = '';
-    var finalResult: Map<String, dynamic> = {};
+    var finalResult = <String, dynamic>{};
 
     await for (final chunk in streamedResponse.stream.transform(utf8.decoder)) {
       final lines = chunk.split('\n');
