@@ -26,6 +26,8 @@ class FunZoneMiniGamesSection extends StatefulWidget {
 class _FunZoneMiniGamesSectionState extends State<FunZoneMiniGamesSection> {
   final Random _rng = Random();
 
+  String get _levelCode => widget.activeLevel.name.toUpperCase();
+
   MiniGameId? _activeGameId;
   Timer? _roundTimer;
   Timer? _flipResetTimer;
@@ -397,7 +399,7 @@ class _FunZoneMiniGamesSectionState extends State<FunZoneMiniGamesSection> {
                           ),
                         ),
                         Text(
-                          '${widget.activeLevel.code} · Progress: '
+                          '${_levelCode} · Progress: '
                           '${gameId == MiniGameId.wordMatch ? _matchedPairIds.length : (gameId == MiniGameId.memoryCards ? _matchedMemoryIds.length : (_questionIdx + 1))}/$total',
                           style: TextStyle(
                             fontSize: 12,
@@ -462,7 +464,7 @@ class _FunZoneMiniGamesSectionState extends State<FunZoneMiniGamesSection> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '8 Interactive Mini Games (${widget.activeLevel.code})',
+                    '8 Interactive Mini Games (${_levelCode})',
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w800,

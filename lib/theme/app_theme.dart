@@ -96,6 +96,8 @@ class DeutschMateColors {
   static const Color emeraldDark = Color(0xFF047857);
   static const Color darkCanvas = canvas;
   static const Color darkSecondaryAlias = surfaceElevated;
+  static const Color lightSubtle = lightSurfaceElevated;
+}
 
 class AppTheme {
   AppTheme._();
@@ -475,8 +477,6 @@ class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: DeutschMateColors.bluePrimary,
         foregroundColor: DeutschMateColors.textPrimary,
-        disabledBackgroundColor: DeutschMateColors.border,
-        disabledForegroundColor: DeutschMateColors.textDisabled,
         elevation: 4,
         focusElevation: 6,
         hoverElevation: 8,
