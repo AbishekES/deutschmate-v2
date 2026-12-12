@@ -154,14 +154,14 @@ class KlaraStreamResult {
   });
 }
 
-class _HannahTutorResult {
+class HannahTutorResult {
   final String answerEnglish;
   final String answerNative;
   final String germanExample;
   final String germanExampleIpa;
   final String germanExampleEnglish;
 
-  const _HannahTutorResult({
+  const HannahTutorResult({
     required this.answerEnglish,
     required this.answerNative,
     required this.germanExample,
@@ -170,13 +170,13 @@ class _HannahTutorResult {
   });
 }
 
-class _DoubtTutorResult {
+class DoubtTutorResult {
   final String explanation;
   final String? germanExample;
   final String? quickTip;
   final String engineLabel;
 
-  const _DoubtTutorResult({
+  const DoubtTutorResult({
     required this.explanation,
     this.germanExample,
     this.quickTip,
@@ -280,7 +280,7 @@ extension BackendApiServiceKlara on BackendApiService {
 }
 
 extension BackendApiServiceHannah on BackendApiService {
-  Future<_HannahTutorResult> askHannahTutor({
+  Future<HannahTutorResult> askHannahTutor({
     required String question,
     required String topic,
     required String level,
@@ -288,7 +288,7 @@ extension BackendApiServiceHannah on BackendApiService {
     required String nativeLanguageName,
   }) async {
     if (!isConfigured) {
-      return const _HannahTutorResult(
+      return const HannahTutorResult(
         answerEnglish: 'Grammar explanation for question',
         answerNative: 'Grammar explanation in native language',
         germanExample: 'Das ist ein Beispielsatz.',
@@ -303,7 +303,7 @@ extension BackendApiServiceHannah on BackendApiService {
       'nativeLanguageCode': nativeLanguageCode,
       'nativeLanguageName': nativeLanguageName,
     });
-    return _HannahTutorResult(
+    return HannahTutorResult(
       answerEnglish: res['answerEnglish'] ?? '',
       answerNative: res['answerNative'] ?? '',
       germanExample: res['germanExample'] ?? '',
@@ -314,7 +314,7 @@ extension BackendApiServiceHannah on BackendApiService {
 }
 
 extension BackendApiServiceDoubt on BackendApiService {
-  Future<_DoubtTutorResult> askDoubt({
+  Future<DoubtTutorResult> askDoubt({
     required String question,
     required String cefrLevel,
     required TutorLanguageMode languageMode,
@@ -325,7 +325,7 @@ extension BackendApiServiceDoubt on BackendApiService {
     required List<DoubtChatMessage> history,
   }) async {
     if (!isConfigured) {
-      return const _DoubtTutorResult(
+      return const DoubtTutorResult(
         explanation: 'Study assistant response for question',
         germanExample: 'Hier ist ein gutes Beispiel.',
         quickTip: 'Keep practicing daily!',
@@ -344,7 +344,7 @@ extension BackendApiServiceDoubt on BackendApiService {
           .map((m) => {'role': m.role, 'text': m.text})
           .toList(),
     });
-    return _DoubtTutorResult(
+    return DoubtTutorResult(
       explanation: res['explanation'] ?? '',
       germanExample: res['germanExample'],
       quickTip: res['quickTip'],
